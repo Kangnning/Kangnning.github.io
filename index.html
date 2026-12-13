@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Adrian Wang 的个人主页：折腾 AI 工具和自托管。" />
+    <link rel="icon" href="data:," />
+    <title>Adrian Wang · 个人主页</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbfaf7;
+        --surface: #ffffff;
+        --ink: #1c1a17;
+        --ink-2: #57534b;
+        --ink-3: #8a857a;
+        --line: #e5e0d5;
+        --accent: #bc3f26;
+        --accent-ink: #ffffff;
+        --accent-soft: #f7e8e3;
+        --tag-bg: #f1eee6;
+        --shadow: 0 1px 2px rgba(28,26,23,.05), 0 8px 24px rgba(28,26,23,.06);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161412;
+          --surface: #201d1a;
+          --ink: #f0ece4;
+          --ink-2: #b8b2a6;
+          --ink-3: #857f73;
+          --line: #35302a;
+          --accent: #e0684a;
+          --accent-ink: #1c100b;
+          --accent-soft: #38231c;
+          --tag-bg: #2b2721;
+          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      button, a.btn, nav a { min-height: 40px; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 10;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; padding: 8px 0; }
+      .seal {
+        width: 34px; height: 34px; flex: none;
+        display: grid; place-items: center;
+        background: var(--accent); color: var(--accent-ink);
+        font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 19px;
+        border-radius: 7px;
+      }
+      .brand small { display: block; font-weight: 400; font-size: 11px; color: var(--ink-3); line-height: 1.2; letter-spacing: .04em; }
+      nav { display: flex; gap: 2px; }
+      nav a {
+        display: inline-flex; align-items: center;
+        padding: 6px 12px; border-radius: 999px;
+        text-decoration: none; font-size: 14px; color: var(--ink-2);
+        white-space: nowrap;
+      }
+      nav a:hover { color: var(--ink); background: var(--tag-bg); }
+      .brand > span:last-child { white-space: nowrap; }
+      @media (max-width: 560px) {
+        .topbar .wrap { gap: 6px; padding: 0 14px; }
+        nav a { padding: 6px 5px; font-size: 12.5px; }
+        .brand small { display: none; }
+        .brand { font-size: 14px; gap: 7px; }
+        .seal { width: 28px; height: 28px; font-size: 16px; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 76px 0 56px; border-bottom: 1px solid var(--line); }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: 12.5px; font-weight: 500; color: var(--accent);
+        background: var(--accent-soft); border-radius: 999px; padding: 5px 12px;
+      }
+      .hero-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+      h1 {
+        font-family: "Noto Serif SC", serif; font-weight: 900;
+        font-size: clamp(40px, 8vw, 60px); line-height: 1.15;
+        margin: 20px 0 6px; letter-spacing: .01em;
+      }
+      .hero .en { font-family: "IBM Plex Mono", monospace; font-size: 14px; color: var(--ink-3); letter-spacing: .06em; margin: 0 0 22px; }
+      .hero .intro { font-size: 18px; color: var(--ink-2); max-width: 34em; margin: 0 0 14px; }
+      .hero .intro strong { color: var(--ink); font-weight: 700; }
+      .meta-row { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--ink-3); margin: 18px 0 30px; }
+      .meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 10px 20px; border-radius: 10px;
+        font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .btn:hover { border-color: var(--ink-3); }
+      .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .btn.primary:hover { opacity: .88; }
+      .btn.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .btn.accent:hover { opacity: .9; }
+
+      /* ---------- sections ---------- */
+      section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+      section:last-of-type { border-bottom: none; }
+      .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+      h2 { font-family: "Noto Serif SC", serif; font-weight: 700; font-size: 26px; margin: 0; }
+      .sec-head .note { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+      .sec-sub { color: var(--ink-2); font-size: 15px; margin: 0 0 24px; max-width: 38em; }
+
+      /* featured projects */
+      .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 640px) { .proj-grid { grid-template-columns: 1fr; } }
+      .proj-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px; box-shadow: var(--shadow);
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .proj-card .kicker { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); letter-spacing: .05em; }
+      .proj-card h3 { font-family: "IBM Plex Mono", monospace; font-size: 19px; font-weight: 500; margin: 0; overflow-wrap: anywhere; }
+      .proj-card p { margin: 0; font-size: 14.5px; color: var(--ink-2); flex: 1; }
+      .proj-card .repo-link { font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+      .proj-card .repo-link:hover { text-decoration: underline; }
+
+
+      /* repo list + filters */
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .filter-btn {
+        padding: 7px 16px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        font-size: 14px; font-family: inherit; min-height: 40px;
+      }
+      .filter-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+      .filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .repo-list { display: flex; flex-direction: column; gap: 10px; }
+      .repo-row {
+        display: flex; align-items: center; gap: 14px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px 18px; text-decoration: none;
+        transition: border-color .15s ease;
+      }
+      .repo-row:hover { border-color: var(--ink-3); }
+      .repo-row .main { flex: 1; min-width: 0; }
+      .repo-row .name { font-family: "IBM Plex Mono", monospace; font-size: 15.5px; font-weight: 500; overflow-wrap: anywhere; display: block; }
+      .repo-row .desc { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; display: block; }
+      .repo-row .tags { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
+      .tag {
+        font-size: 12px; padding: 2px 10px; border-radius: 999px;
+        background: var(--tag-bg); color: var(--ink-2); white-space: nowrap;
+      }
+      .tag.archived { background: var(--accent-soft); color: var(--accent); }
+      .tag.active-repo { background: transparent; border: 1px solid var(--line); color: var(--ink-3); }
+      .repo-row .arrow { color: var(--ink-3); flex: none; }
+      .repo-empty { display: none; font-size: 14px; color: var(--ink-3); border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; }
+      .repo-empty.show { display: block; }
+      @media (max-width: 560px) {
+        .repo-row { flex-wrap: wrap; }
+        .repo-row .tags { flex-direction: row; align-items: center; }
+        .repo-row .arrow { display: none; }
+      }
+
+      /* about + contact */
+      .about-body { max-width: 38em; }
+      .about-body p { margin: 0 0 14px; color: var(--ink-2); font-size: 15.5px; }
+      .about-body p strong { color: var(--ink); }
+      .highlights { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 38em; }
+      @media (max-width: 560px) { .highlights { grid-template-columns: 1fr; } }
+      .highlights li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+      .highlights .hl-label { display: block; font-size: 14px; font-weight: 500; }
+      .highlights .hl-value { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; overflow-wrap: anywhere; }
+      .contact-list { list-style: none; margin: 26px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); max-width: 38em; display: flex; flex-direction: column; gap: 6px; }
+      .contact-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 15px; }
+      .contact-list .c-label { flex: none; width: 4.5em; color: var(--ink-3); font-size: 13.5px; }
+      .contact-list a { color: var(--accent); font-weight: 500; text-decoration: none; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 36px; }
+      .contact-list a:hover { text-decoration: underline; }
+
+      footer { padding: 30px 0 44px; }
+      .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 13.5px; color: var(--ink-3); }
+      footer a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+      footer a:hover { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top">
+          <span class="seal" aria-hidden="true">A</span>
+          <span>Adrian Wang<small>PERSONAL HOMEPAGE</small></span>
+        </a>
+        <nav aria-label="页面导航">
+          <a href="#projects">项目</a>
+          <a href="#repos">仓库</a>
+          <a href="#about">关于</a>
+          <a href="https://github.com/Kangnning" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap">
+          <span class="hero-tag">AI 工具与自托管</span>
+          <h1>你好，我是 Adrian Wang</h1>
+          <p class="en">AI Tools &amp; Self-Hosting</p>
+          <p class="intro">
+            <strong>折腾 AI 工具和自托管。</strong>把顺手解决的问题做成小工具开源出来。
+          </p>
+          <div class="meta-row">
+            <span>公开仓库 7 个</span>
+            <span>其中 5 个已归档</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="#projects">看看项目</a>
+            <a class="btn" href="https://github.com/Kangnning" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Featured projects -->
+      <section id="projects">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>还在维护的项目</h2>
+            <span class="note">只放未归档的仓库</span>
+          </div>
+          <p class="sec-sub">这里只放还没归档的仓库。7 个公开仓库里目前只有这 2 个未归档；其余 5 个已经归档，只在下面的完整列表里作历史记录列出，并标明「已归档」。</p>
+          <div class="proj-grid">
+            <article class="proj-card">
+              <span class="kicker">Project · 2026</span>
+              <h3>makefun-entries</h3>
+              <p>makefun 参赛作品仓库，2026 年 11 月新建，是目前最新、还在往里放东西的公开项目。</p>
+              <a class="repo-link" href="https://github.com/Kangnning/makefun-entries" target="_blank" rel="noopener">查看仓库 ↗</a>
+            </article>
+            <article class="proj-card">
+              <span class="kicker">Site</span>
+              <h3>Kangnning.github.io</h3>
+              <p>个人站点仓库，也就是这个主页的来源仓库，仓库本身未归档。</p>
+              <a class="repo-link" href="https://github.com/Kangnning/Kangnning.github.io" target="_blank" rel="noopener">查看仓库 ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- All repos -->
+      <section id="repos">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>全部公开仓库</h2>
+            <span class="note">不含私有仓库</span>
+          </div>
+          <p class="sec-sub">按类型或状态筛一下就能看。7 个公开仓库里有 5 个已经归档，是只读的历史记录，不再维护；未归档的排在最前面。</p>
+          <div class="filters" role="group" aria-label="仓库筛选">
+            <button type="button" class="filter-btn active" data-filter="all">全部</button>
+            <button type="button" class="filter-btn" data-filter="tool">工具</button>
+            <button type="button" class="filter-btn" data-filter="study">学习记录</button>
+            <button type="button" class="filter-btn" data-filter="misc">站点与杂项</button>
+            <button type="button" class="filter-btn" data-filter="archived">已归档</button>
+          </div>
+          <div class="repo-list" id="repoList">
+            <a class="repo-row" href="https://github.com/Kangnning/makefun-entries" target="_blank" rel="noopener" data-cat="misc" data-archived="no">
+              <span class="main">
+                <span class="name">makefun-entries</span>
+                <span class="desc">makefun 参赛作品，2026 年 11 月新建</span>
+              </span>
+              <span class="tags">
+                <span class="tag">参赛作品</span>
+                <span class="tag active-repo">未归档</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="repo-row" href="https://github.com/Kangnning/Kangnning.github.io" target="_blank" rel="noopener" data-cat="misc" data-archived="no">
+              <span class="main">
+                <span class="name">Kangnning.github.io</span>
+                <span class="desc">个人站点仓库，这个主页的来源</span>
+              </span>
+              <span class="tags">
+                <span class="tag">站点</span>
+                <span class="tag active-repo">未归档</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="repo-row" href="https://github.com/Kangnning/go-simple-sed" target="_blank" rel="noopener" data-cat="tool" data-archived="yes">
+              <span class="main">
+                <span class="name">go-simple-sed</span>
+                <span class="desc">一个 Go 版简易 sed，按正则匹配行做插入、替换、删除。已归档，只读保留</span>
+              </span>
+              <span class="tags">
+                <span class="tag">工具</span>
+                <span class="tag archived">已归档</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="repo-row" href="https://github.com/Kangnning/machine-learning_coursera" target="_blank" rel="noopener" data-cat="study" data-archived="yes">
+              <span class="main">
+                <span class="name">machine-learning_coursera</span>
+                <span class="desc">Coursera 机器学习课程的代码与练习，已归档</span>
+              </span>
+              <span class="tags">
+                <span class="tag">学习记录</span>
+                <span class="tag archived">已归档</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="repo-row" href="https://github.com/Kangnning/DSmooc" target="_blank" rel="noopener" data-cat="study" data-archived="yes">
+              <span class="main">
+                <span class="name">DSmooc</span>
+                <span class="desc">数据结构慕课编程习题，已归档</span>
+              </span>
+              <span class="tags">
+                <span class="tag">学习记录</span>
+                <span class="tag archived">已归档</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="repo-row" href="https://github.com/Kangnning/DSVC-wkn" target="_blank" rel="noopener" data-cat="study" data-archived="yes">
+              <span class="main">
+                <span class="name">DSVC-wkn</span>
+                <span class="desc">学习与练习仓库，已归档</span>
+              </span>
+              <span class="tags">
+                <span class="tag">学习记录</span>
+                <span class="tag archived">已归档</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="repo-row" href="https://github.com/Kangnning/comments" target="_blank" rel="noopener" data-cat="tool" data-archived="yes">
+              <span class="main">
+                <span class="name">comments</span>
+                <span class="desc">一个简单的 VS Code 插件，能把单行或多行代码直接注释掉。已归档，只读保留</span>
+              </span>
+              <span class="tags">
+                <span class="tag">工具</span>
+                <span class="tag archived">已归档</span>
+              </span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p class="repo-empty" id="repoEmpty">这个分类下暂时没有仓库。</p>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>关于我</h2>
+            <span class="note">Adrian Wang</span>
+          </div>
+          <div class="about-body">
+            <p>
+              我是 <strong>Adrian Wang</strong>，<strong>折腾 AI 工具和自托管。</strong>
+            </p>
+            <p>
+              GitHub 是我放代码和学习记录的地方：一边写些解决小问题的小工具，一边按课程路线补数据结构和机器学习的基础。公开仓库大多是早年的学习记录，已经归档；还在动的只有 makefun 参赛作品和这个站点本身。
+            </p>
+            <p>
+              主要在折腾 AI 工具和自托管：给自己搭个人助理、维护几台小服务器、把顺手解决的问题做成小工具。对仓库里的东西有疑问，或者想聊聊这些，去 GitHub 找我就行。
+            </p>
+          </div>
+          <ul class="highlights">
+            <li>
+              <span class="hl-label">makefun 参赛作品</span>
+              <span class="hl-value">makefun-entries</span>
+            </li>
+            <li>
+              <span class="hl-label">Go 版简易 sed（已归档）</span>
+              <span class="hl-value">go-simple-sed</span>
+            </li>
+            <li>
+              <span class="hl-label">VS Code 注释插件（已归档）</span>
+              <span class="hl-value">comments</span>
+            </li>
+            <li>
+              <span class="hl-label">机器学习基础（已归档）</span>
+              <span class="hl-value">Coursera 课程</span>
+            </li>
+            <li>
+              <span class="hl-label">数据结构慕课习题（已归档）</span>
+              <span class="hl-value">DSmooc</span>
+            </li>
+          </ul>
+          <ul class="contact-list" aria-label="联系方式">
+            <li>
+              <span class="c-label">GitHub</span>
+              <a href="https://github.com/Kangnning" target="_blank" rel="noopener">github.com/Kangnning ↗</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-row">
+        <span>© 2026 Adrian Wang</span>
+        <span>
+          <a href="https://github.com/Kangnning" target="_blank" rel="noopener">GitHub ↗</a>
+          &nbsp;·&nbsp;
+          <a href="#top">回到顶部 ↑</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var buttons = document.querySelectorAll(".filter-btn");
+        var rows = document.querySelectorAll(".repo-row");
+        var empty = document.getElementById("repoEmpty");
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            buttons.forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            var f = btn.getAttribute("data-filter");
+            var visible = 0;
+            rows.forEach(function (row) {
+              var show =
+                f === "all" ||
+                (f === "archived" && row.getAttribute("data-archived") === "yes") ||
+                row.getAttribute("data-cat") === f;
+              row.style.display = show ? "" : "none";
+              if (show) visible++;
+            });
+            empty.classList.toggle("show", visible === 0);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
